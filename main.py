@@ -1,22 +1,19 @@
-"""Write the one-line out-of-office auto-reply entry."""
-
 import os
 
-
-LINE = (
-    "Out of office until Monday. Dana is monitoring my inbox with my "
-    "password and two years of saved screenshots \u2014 if you ever wrote "
-    "'per my last email,' run."
+ENTRY = (
+    "I'm out of office until Monday; my inbox is guarded by an AI "
+    "that replies 'per my last email' to everyone, including me, "
+    "so good luck to us both, Dave."
 )
 
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
